@@ -74,7 +74,7 @@ describe('saved logins', () => {
     const dir = tmp();
     const file = loginFile(dir, 'https://www.example.com/');
     mkdirSync(path.dirname(file), { recursive: true });
-    writeFileSync(file, JSON.stringify({ cookies: [{ name: 'CFID', domain: 'www.example.net' }, { name: '_ga', domain: '.example.net' }], origins: [] }));
+    writeFileSync(file, JSON.stringify({ cookies: [{ name: 'sid', domain: 'www.example.net' }, { name: '_ga', domain: '.example.net' }], origins: [] }));
     expect(withLogin({ url: 'https://www.example.net/index.cfm?x=1' }, dir).login).toBe(file);
     expect(withLogin({ url: 'https://reports.example.net/' }, dir).login).toBe(file);
     expect(withLogin({ url: 'https://notexample.net/' }, dir).login).toBeUndefined();

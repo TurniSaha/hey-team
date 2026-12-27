@@ -66,6 +66,11 @@ describe('generateDemo', () => {
     expect(i('"#go"')).toBeLessThan(i("hold('s2')"));
     expect(scenes).toEqual([{ scene: 's1', text: 'First, hover.' }, { scene: 's2', text: 'Then fill it in.' }]);
   });
+  it('waits for the page and holds after the last step, so the last click shows its result', () => {
+    const { demoTs } = generateDemo(two, proto, MODULE_URL);
+    const end = demoTs.slice(demoTs.lastIndexOf("hold('s2')"));
+    expect(end).toMatch(/waitForLoadState\('load', \{ timeout: 5000 \}\)[\s\S]*waitForTimeout\(1200\);\s+await repaint\(\)/);
+  });
   it('keeps hostile target and text only in JSON.stringify form; narration absent from ts', () => {
     const target = `"]);process.exit(1);//'\`\${x}`;
     const text = `'; throw new Error("pwn"); '`;

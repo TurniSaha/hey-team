@@ -41,6 +41,7 @@ export function parseScript(input) {
 
 const J = JSON.stringify;
 const ACTION_TIMEOUT_MS = 8000;
+const END_HOLD_MS = 1200;
 
 const VERBS = { move: 'move to', click: 'click', type: 'type into', select: 'select in' };
 
@@ -76,6 +77,13 @@ test(${J(script.slug)}, async ({ page, narration }) => {
 
   const cursor = await createHumanCursor(page, { seed: ${J(script.slug)}, size: 30 });
   const hold = (scene: string) => page.waitForTimeout(narration.durationFor(scene));
+  // Chrome sends a frame only when something is drawn, and the video ends at the last frame it sent.
+  // Draws one nearly transparent pixel in the corner.
+  const repaint = () => page.evaluate(() => {
+    const dot = document.createElement('div');
+    dot.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;pointer-events:none;z-index:2147483647;background:rgba(128,128,128,.02)';
+    document.documentElement.append(dot);
+  }).catch(() => {});
   const act = async (n: number, target: string, verb: string, run: any) => {
     const l = page.locator(target).filter({ visible: true }).first(); // a loose target can match several elements, some hidden
     try {
@@ -91,6 +99,13 @@ test(${J(script.slug)}, async ({ page, narration }) => {
   };
 
 ${steps.join('\n\n')}
+
+  // Let the last action's result load and stay on screen instead of cutting on the final word.
+  await page.waitForLoadState('load', { timeout: 5000 }).catch(() => {});
+  await repaint();
+  await page.waitForTimeout(${END_HOLD_MS});
+  await repaint();
+  await page.waitForTimeout(100);
 });
 `;
   const scenes = script.steps.map((s, i) => ({ scene: `s${i + 1}`, text: s.say }));

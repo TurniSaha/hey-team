@@ -210,7 +210,7 @@ export function buildConfig(settings, channel, ffmpeg) {
       captureMode: 'jpeg-stitch',
       cursorHighlight: { mode: 'click', radius: 24, opacity: 0.6 },
     },
-    export: { preset: 'fast', crf: 18 },
+    export: { preset: 'fast', crf: 18, audio: { loudnorm: true } }, // -16 LUFS: cloned voices can come back very quiet
   };
 }
 

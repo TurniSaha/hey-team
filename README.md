@@ -78,6 +78,8 @@ Its files live in `~/Library/Application Support/Walkthrough Videos` on macOS an
 
 ## How it works
 
+The plugin is an [MCP](https://modelcontextprotocol.io) server that runs on your computer. Claude Code starts it for you, so there is nothing to host. It gives Claude 11 tools, such as `inspect_prototype` and `start_video`.
+
 1. `inspect_prototype` opens the page in a real browser and lists each visible control with a selector that was tested against that page. Claude can only use selectors from this list.
 2. The script is plain JSON: what to say, and what to do on screen (move, click, type, select, wait).
 3. The plugin turns the script into a [Playwright](https://playwright.dev) recording for [Argo](https://github.com/shreyaskarnik/argo), which paces each step to the length of its narration.
@@ -92,6 +94,17 @@ If a control has disappeared since the script was written, the job stops and nam
 - Controls inside iframes are not listed.
 - At most 60 words of narration per step.
 - `check_setup` says whether a key is set, not whether ElevenLabs accepts it. A wrong key shows up when you start a video.
+
+## Where things are
+
+| Path | What it is |
+| --- | --- |
+| `.claude-plugin/marketplace.json` | Makes this repo installable with `claude plugin marketplace add` |
+| `plugin/.claude-plugin/plugin.json` | The settings people fill in, and the `mcpServers` entry that starts the server |
+| `plugin/server/index.mjs` | The MCP server: its tools and the instructions Claude follows |
+| `plugin/server/render.mjs`, `script.mjs` | Script to video |
+| `plugin/server/clone.mjs`, `voice.mjs` | Voices |
+| `plugin/server/login.mjs` | Saved website logins |
 
 ## Development
 
