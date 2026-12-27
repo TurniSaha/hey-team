@@ -25,7 +25,7 @@ export async function buildSetupReport(env, platform, arch, { pickBrowser, ensur
     { label: 'Voice', ok: true, value: voiceRow(dataDir, env) },
     await check('Speed', () => resolveSpeed(env)),
     { label: 'Output folder', ok: true, value: outputDir },
-    await check('ElevenLabs key', () => (env.WALKTHROUGH_SILENT === '1' || resolveKey(env), 'set')).then((r) => (r.ok ? r : { ...r, value: 'missing' })),
+    await check('ElevenLabs key', () => (env.HEY_TEAM_SILENT === '1' || resolveKey(env), 'set')).then((r) => (r.ok ? r : { ...r, value: 'missing' })),
     await check('Browser', pickBrowser),
     await check('ffmpeg', async () => (await ensureFfmpeg(dataDir, platform, arch), 'ready')),
     await check('Node.js', async () => (await ensureNode(dataDir, platform, arch), 'ready')),

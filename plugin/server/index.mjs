@@ -43,7 +43,7 @@ House style (unless the user asks for something else)
 - One conversational sentence per step, at most 25 words.
 - Spell acronyms the way they are spoken.`;
 
-const server = new McpServer({ name: 'walkthrough-videos', version: '0.1.0' }, { instructions: INSTRUCTIONS });
+const server = new McpServer({ name: 'hey-team', version: '0.1.0' }, { instructions: INSTRUCTIONS });
 
 const text = (t) => ({ content: [{ type: 'text', text: t }] });
 const dataDir = () => resolvePaths(process.env, process.platform).dataDir;

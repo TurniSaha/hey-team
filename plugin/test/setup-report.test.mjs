@@ -6,7 +6,7 @@ import { buildSetupReport } from '../server/setup-report.mjs';
 
 const good = { pickBrowser: async () => 'chrome', ensureFfmpeg: async () => ({}), ensureNode: async () => '/n' };
 
-const home = () => fs.mkdtempSync(path.join(os.tmpdir(), 'walkthrough-sr-'));
+const home = () => fs.mkdtempSync(path.join(os.tmpdir(), 'hey-team-sr-'));
 
 describe('buildSetupReport', () => {
   it('reports everything ok with key "set" and never the key value', async () => {
@@ -19,13 +19,13 @@ describe('buildSetupReport', () => {
     expect(r.text).toContain('Node.js: ready');
     expect(r.text).not.toContain('SECRET123');
   });
-  it('WALKTHROUGH_SILENT=1 does not require a key', async () => {
-    const r = await buildSetupReport({ WALKTHROUGH_SILENT: '1', HOME: home() }, 'darwin', 'arm64', good);
+  it('HEY_TEAM_SILENT=1 does not require a key', async () => {
+    const r = await buildSetupReport({ HEY_TEAM_SILENT: '1', HOME: home() }, 'darwin', 'arm64', good);
     expect(r.ok).toBe(true);
   });
   it('shows a personal voice by name', async () => {
     const h = home();
-    const dir = path.join(h, 'Library', 'Application Support', 'Walkthrough Videos');
+    const dir = path.join(h, 'Library', 'Application Support', 'Hey Team');
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'my-voice.json'), JSON.stringify({ voiceId: 'v1', name: 'Sam', createdAt: 1 }));
     const r = await buildSetupReport({ ELEVENLABS_API_KEY: 'k', HOME: h }, 'darwin', 'arm64', good);

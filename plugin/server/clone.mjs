@@ -85,7 +85,7 @@ export async function cloneVoice({ apiKey, dataDir, ffmpeg, file, name, start, e
     const sample = extractSample(ffmpeg, file, { start, end }, run);
 
     const form = new FormData();
-    form.append('name', `${clean} (Walkthrough Videos)`);
+    form.append('name', `${clean} (Hey Team)`);
     form.append('description', 'Prototype walkthrough narration, cloned with consent');
     form.append('remove_background_noise', 'true');
     form.append('files', new Blob([sample], { type: 'audio/mpeg' }), 'sample.mp3');

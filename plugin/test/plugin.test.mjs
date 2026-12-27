@@ -12,10 +12,10 @@ const refs = (value) => [...JSON.stringify(value).matchAll(/\$\{user_config\.([A
 
 describe('Claude Code terminal plugin', () => {
   it('marketplace and plugin use the agreed names and point at this folder', () => {
-    expect(marketplace.name).toBe('walkthrough-videos');
+    expect(marketplace.name).toBe('hey-team');
     expect(marketplace.plugins).toHaveLength(1);
-    expect(marketplace.plugins[0]).toMatchObject({ name: 'walkthrough-videos', source: './plugin' });
-    expect(plugin.name).toBe('walkthrough-videos');
+    expect(marketplace.plugins[0]).toMatchObject({ name: 'hey-team', source: './plugin' });
+    expect(plugin.name).toBe('hey-team');
     expect(plugin.version).toBe(pkg.version);
   });
 
@@ -43,9 +43,9 @@ describe('Claude Code terminal plugin', () => {
     expect(fs.existsSync(path.join(EXT, 'server', 'index.mjs'))).toBe(true);
     expect(server.env).toEqual({
       ELEVENLABS_API_KEY: '${user_config.elevenlabs_api_key}',
-      WALKTHROUGH_VOICE_ID: '${user_config.voice_id}',
-      WALKTHROUGH_SPEED: '${user_config.speed}',
-      WALKTHROUGH_OUTPUT_DIR: '${user_config.output_dir}',
+      HEY_TEAM_VOICE_ID: '${user_config.voice_id}',
+      HEY_TEAM_SPEED: '${user_config.speed}',
+      HEY_TEAM_OUTPUT_DIR: '${user_config.output_dir}',
     });
     // The server's data folder comes from resolvePaths, never the plugin's.
     expect(JSON.stringify(plugin.mcpServers)).not.toContain('CLAUDE_PLUGIN_DATA');

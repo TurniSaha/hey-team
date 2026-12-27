@@ -11,7 +11,7 @@ const { ffmpeg } = await ensureFfmpeg(settings.dataDir, process.platform, proces
 await runJob({
   settings,
   id: process.argv[2],
-  channel: process.env.WALKTHROUGH_CHANNEL,
+  channel: process.env.HEY_TEAM_CHANNEL,
   ffmpeg,
   pipeline: (slug, config) => runPipeline(slug, defineConfig(config)),
 });

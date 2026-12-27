@@ -1,6 +1,6 @@
 {
-  "name": "walkthrough-videos",
-  "displayName": "Walkthrough Videos",
+  "name": "hey-team",
+  "displayName": "Hey Team",
   "version": "0.1.0",
   "description": "Turn a UI prototype into a narrated walkthrough video in your own voice.",
   "author": {
@@ -38,16 +38,16 @@
     }
   },
   "mcpServers": {
-    "walkthrough-videos": {
+    "hey-team": {
       "command": "node",
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/server/index.mjs"
       ],
       "env": {
         "ELEVENLABS_API_KEY": "${user_config.elevenlabs_api_key}",
-        "WALKTHROUGH_VOICE_ID": "${user_config.voice_id}",
-        "WALKTHROUGH_SPEED": "${user_config.speed}",
-        "WALKTHROUGH_OUTPUT_DIR": "${user_config.output_dir}"
+        "HEY_TEAM_VOICE_ID": "${user_config.voice_id}",
+        "HEY_TEAM_SPEED": "${user_config.speed}",
+        "HEY_TEAM_OUTPUT_DIR": "${user_config.output_dir}"
       }
     }
   },
@@ -57,11 +57,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'Walkthrough Videos plugin: if its tools (check_setup, start_video and the rest) are not available in this session, either Node.js is missing or the ElevenLabs API key is not set. If the person asks for a walkthrough video or to clone their voice, tell them in plain words: install Node 22 (LTS) from nodejs.org, enter the key with /plugin configure walkthrough-videos@walkthrough-videos, then quit and reopen Claude Code.'"
+            "command": "echo 'Hey Team plugin: if its tools (check_setup, start_video and the rest) are not available in this session, either Node.js is missing or the ElevenLabs API key is not set. If the person asks for a walkthrough video or to clone their voice, tell them in plain words: install Node 22 (LTS) from nodejs.org, enter the key with /plugin configure hey-team@hey-team, then quit and reopen Claude Code.'"
           }
         ]
       }
     ]
   },
-  "repository": "https://github.com/TurniSaha/walkthrough-videos"
+  "repository": "https://github.com/TurniSaha/hey-team"
 }

@@ -8,7 +8,7 @@ const MAX_RESULTS = 10;
 const MAX_DEPTH = 2;
 const ACTION_TIMEOUT_MS = 8000;
 const MAX_ELEMENTS = 150;
-const MARK = 'data-walkthrough-i';
+const MARK = 'data-hey-team-i';
 const ORIGIN = 'http://prototype.test';
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',

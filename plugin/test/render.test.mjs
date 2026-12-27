@@ -107,7 +107,7 @@ describe('startVideo', () => {
     expect(readJob(s.dataDir, jobId)).toMatchObject({ id: jobId, slug: 'new-project', pid: sleeper.pid, state: 'voicing' });
     expect(spawned[0].cmd).toBe('/data/node/node');
     expect(spawned[0].args).toEqual([expect.stringMatching(/render-job\.mjs$/), jobId]);
-    expect(spawned[0].opts).toMatchObject({ detached: true, env: expect.objectContaining({ WALKTHROUGH_CHANNEL: 'chrome' }) });
+    expect(spawned[0].opts).toMatchObject({ detached: true, env: expect.objectContaining({ HEY_TEAM_CHANNEL: 'chrome' }) });
     expect(readFileSync(path.join(projectDir, 'demos', 'new-project.demo.ts'), 'utf8')).toContain('#new-project');
     expect(JSON.parse(readFileSync(path.join(projectDir, 'demos', 'new-project.scenes.json'), 'utf8'))).toEqual([{ scene: 's1', text: 'Click New Project.' }]);
 

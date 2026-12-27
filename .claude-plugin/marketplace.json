@@ -1,12 +1,12 @@
 {
-  "name": "walkthrough-videos",
+  "name": "hey-team",
   "owner": {
     "name": "Turni Saha"
   },
   "description": "Narrated walkthrough videos of UI prototypes and websites, for Claude Code.",
   "plugins": [
     {
-      "name": "walkthrough-videos",
+      "name": "hey-team",
       "source": "./plugin",
       "description": "Turn a UI prototype or website into a narrated walkthrough video, in an AI voice or your own."
     }

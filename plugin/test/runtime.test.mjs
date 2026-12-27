@@ -29,7 +29,7 @@ describe('ensureFfmpeg', () => {
     const { files, sources } = fakeSources();
     let calls = 0;
     const fetchImpl = async (url) => { calls++; return new Response(files[url]); };
-    const dir = mkdtempSync(join(tmpdir(), 'walkthrough-'));
+    const dir = mkdtempSync(join(tmpdir(), 'hey-team-'));
     const r1 = await ensureFfmpeg(dir, 'darwin', 'arm64', fetchImpl, sources);
     expect(calls).toBe(2);
     expect(r1.ffmpeg).toBe(join(r1.binDir, 'ffmpeg'));
@@ -40,7 +40,7 @@ describe('ensureFfmpeg', () => {
   it('rejects a sha256 mismatch', async () => {
     const { sources } = fakeSources();
     const fetchImpl = async () => new Response(gz('TAMPERED'));
-    const dir = mkdtempSync(join(tmpdir(), 'walkthrough-'));
+    const dir = mkdtempSync(join(tmpdir(), 'hey-team-'));
     await expect(ensureFfmpeg(dir, 'darwin', 'arm64', fetchImpl, sources)).rejects.toThrow('sha256');
   });
 });
@@ -76,7 +76,7 @@ describe('ensureNode', () => {
     const sources = { 'darwin-arm64': { url: 'u', sha256: sha(archive), entry: 'node-v1-darwin-arm64/bin/node' } };
     let calls = 0;
     const fetchImpl = async () => { calls++; return new Response(archive); };
-    const dir = mkdtempSync(join(tmpdir(), 'walkthrough-'));
+    const dir = mkdtempSync(join(tmpdir(), 'hey-team-'));
     const p = await ensureNode(dir, 'darwin', 'arm64', fetchImpl, sources);
     expect(readFileSync(p, 'utf8')).toBe('NODE');
     // Windows has no executable mode bits.
@@ -87,14 +87,14 @@ describe('ensureNode', () => {
   it('writes the windows node.exe as downloaded', async () => {
     const exe = Buffer.from('MZ-node');
     const sources = { 'win32-x64': { url: 'u', sha256: sha(exe) } };
-    const dir = mkdtempSync(join(tmpdir(), 'walkthrough-'));
+    const dir = mkdtempSync(join(tmpdir(), 'hey-team-'));
     const p = await ensureNode(dir, 'win32', 'x64', async () => new Response(exe), sources);
     expect(p.endsWith('node.exe')).toBe(true);
     expect(readFileSync(p, 'utf8')).toBe('MZ-node');
   });
   it('rejects a sha256 mismatch', async () => {
     const sources = { 'win32-x64': { url: 'u', sha256: sha(Buffer.from('good')) } };
-    const dir = mkdtempSync(join(tmpdir(), 'walkthrough-'));
+    const dir = mkdtempSync(join(tmpdir(), 'hey-team-'));
     await expect(ensureNode(dir, 'win32', 'x64', async () => new Response(Buffer.from('bad')), sources)).rejects.toThrow('sha256');
   });
 });

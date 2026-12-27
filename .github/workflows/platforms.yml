@@ -21,7 +21,7 @@ jobs:
       - run: npx vitest run
       - run: npm run test:flow
         env:
-          WALKTHROUGH_SILENT: '1'
+          HEY_TEAM_SILENT: '1'
           FLOW_COPY_TO: flow-output
       - uses: actions/upload-artifact@v4
         if: always()
@@ -47,7 +47,7 @@ jobs:
       - run: npx vitest run
       - run: npm run test:flow
         env:
-          WALKTHROUGH_SILENT: '1'
+          HEY_TEAM_SILENT: '1'
           FLOW_COPY_TO: flow-output
       - uses: actions/upload-artifact@v4
         if: always()
@@ -118,7 +118,7 @@ jobs:
           out="$(pwd)/wsl-flow-output"
           proto="$(ls /mnt/c/Users/*/Downloads/wsl-proof-prototype.html)"
           cd ~/plugin/plugin
-          WALKTHROUGH_SILENT=1 FLOW_COPY_TO="$out" FLOW_PROTOTYPE="$proto" npm run test:flow
+          HEY_TEAM_SILENT=1 FLOW_COPY_TO="$out" FLOW_PROTOTYPE="$proto" npm run test:flow
       - uses: actions/upload-artifact@v4
         if: always()
         with:

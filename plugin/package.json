@@ -1,5 +1,5 @@
 {
-  "name": "walkthrough-videos",
+  "name": "hey-team",
   "version": "0.1.0",
   "description": "Turn UI prototypes into narrated walkthrough videos",
   "main": "server/index.mjs",

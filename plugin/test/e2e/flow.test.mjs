@@ -1,4 +1,4 @@
-// Full MCP flow over stdio (npm run test:flow). Silent when WALKTHROUGH_SILENT=1, real voice when ELEVENLABS_API_KEY is set.
+// Full MCP flow over stdio (npm run test:flow). Silent when HEY_TEAM_SILENT=1, real voice when ELEVENLABS_API_KEY is set.
 // Launches a browser and renders a video, so it is not part of `vitest run`.
 import assert from 'node:assert/strict';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
@@ -7,13 +7,13 @@ import path from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
-const silent = process.env.WALKTHROUGH_SILENT === '1';
-assert.ok(silent || process.env.ELEVENLABS_API_KEY, 'Set WALKTHROUGH_SILENT=1 or ELEVENLABS_API_KEY.');
+const silent = process.env.HEY_TEAM_SILENT === '1';
+assert.ok(silent || process.env.ELEVENLABS_API_KEY, 'Set HEY_TEAM_SILENT=1 or ELEVENLABS_API_KEY.');
 
-const root = mkdtempSync(path.join(tmpdir(), 'walkthrough-flow-'));
+const root = mkdtempSync(path.join(tmpdir(), 'hey-team-flow-'));
 const outputDir = path.join(root, 'out');
 // USERPROFILE is left alone: Chrome and Edge fail to start on Windows when it points somewhere else.
-const env = { ...process.env, HOME: root, APPDATA: path.join(root, 'AppData'), WALKTHROUGH_OUTPUT_DIR: outputDir };
+const env = { ...process.env, HOME: root, APPDATA: path.join(root, 'AppData'), HEY_TEAM_OUTPUT_DIR: outputDir };
 const SERVER = path.join(import.meta.dirname, '..', '..', 'server', 'index.mjs');
 const html = readFileSync(path.join(import.meta.dirname, '..', 'fixtures', 'projects', 'index.html'), 'utf8');
 

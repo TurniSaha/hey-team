@@ -12,7 +12,7 @@ import { ensureFfmpeg, launchChannel, pickBrowserChannel, ensureNode } from '../
 import { readJob, startVideo, videoStatus } from '../server/render.mjs';
 
 assert.ok(process.env.ELEVENLABS_API_KEY, 'Set ELEVENLABS_API_KEY.');
-process.env.WALKTHROUGH_OUTPUT_DIR = mkdtempSync(path.join(tmpdir(), 'walkthrough-e2e-'));
+process.env.HEY_TEAM_OUTPUT_DIR = mkdtempSync(path.join(tmpdir(), 'hey-team-e2e-'));
 
 const settings = readSettings(process.env, process.platform);
 settings.voiceId = resolveVoice(settings.dataDir, process.env, 'generic').voiceId;

@@ -140,7 +140,7 @@ export function startVideo(settings, input, { channel, binDir, nodePath, spawn =
       detached: true,
       windowsHide: true,
       stdio: ['ignore', log, log],
-      env: withBinOnPath({ ...process.env, WALKTHROUGH_CHANNEL: channel }, binDir, process.platform),
+      env: withBinOnPath({ ...process.env, HEY_TEAM_CHANNEL: channel }, binDir, process.platform),
     });
     child.unref();
     writeJob(settings.dataDir, { ...job, pid: child.pid });

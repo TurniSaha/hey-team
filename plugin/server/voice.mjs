@@ -36,6 +36,6 @@ export function resolveVoice(dataDir, env, choice) {
   const mine = choice === 'generic' ? undefined : readMyVoice(dataDir);
   if (mine) return { voiceId: mine.voiceId, label: `your voice (${mine.name})` };
   if (choice === 'mine') throw new Error('You have no cloned voice yet. Call clone_voice with a short voice recording first, or ask for the generic voice.');
-  const chosen = (env.WALKTHROUGH_VOICE_ID ?? '').trim();
+  const chosen = (env.HEY_TEAM_VOICE_ID ?? '').trim();
   return chosen ? { voiceId: chosen, label: `generic (voice ID ${chosen} from the settings)` } : { voiceId: GENERIC_VOICE_ID, label: 'generic' };
 }

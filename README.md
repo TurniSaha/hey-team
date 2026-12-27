@@ -1,6 +1,8 @@
-# Walkthrough Videos
+# Hey Team
 
 A Claude Code plugin that turns a UI prototype or a website into a narrated walkthrough video. The narration can be an AI voice or a clone of your own.
+
+The name comes from how the videos open: "Hey team, here's a quick one on..."
 
 ![A demo prototype being filmed: the cursor opens a dialog, fills it in and saves](docs/demo.gif)
 
@@ -33,14 +35,14 @@ It runs on macOS, Windows, Linux and WSL. In WSL, Node.js and Chrome have to be 
 In a terminal:
 
 ```
-claude plugin marketplace add TurniSaha/walkthrough-videos
-claude plugin install walkthrough-videos@walkthrough-videos
+claude plugin marketplace add TurniSaha/hey-team
+claude plugin install hey-team@hey-team
 ```
 
 Then start Claude Code and enter your key:
 
 ```
-/plugin configure walkthrough-videos@walkthrough-videos
+/plugin configure hey-team@hey-team
 ```
 
 Don't paste the key into the chat. Restart Claude Code, then say "check my walkthrough video setup". The first check downloads ffmpeg and a copy of Node.js, so give it a minute.
@@ -74,7 +76,7 @@ Everything on screen ends up in the video, so use a demo account or test data.
 - Saved logins are session cookies in a file only your user account can read. Treat them like a password. "Forget the login for example.com" deletes one.
 - The plugin has no server of its own and no analytics.
 
-Its files live in `~/Library/Application Support/Walkthrough Videos` on macOS and `~/.walkthrough-videos` elsewhere.
+Its files live in `~/Library/Application Support/Hey Team` on macOS and `~/.hey-team` elsewhere.
 
 ## How it works
 
@@ -113,7 +115,7 @@ cd plugin
 npm ci
 npx playwright install chromium
 npm test
-WALKTHROUGH_SILENT=1 npm run test:flow   # full run without narration, no key needed
+HEY_TEAM_SILENT=1 npm run test:flow   # full run without narration, no key needed
 ELEVENLABS_API_KEY=... npm run e2e       # real narration, spends a few credits
 ```
 

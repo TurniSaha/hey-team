@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { GENERIC_VOICE_ID, readMyVoice, writeMyVoice, clearMyVoice, resolveVoice } from '../server/voice.mjs';
 
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'walkthrough-voice-'));
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'hey-team-voice-'));
 const file = (dir) => path.join(dir, 'my-voice.json');
 
 describe('resolveVoice', () => {
@@ -21,9 +21,9 @@ describe('resolveVoice', () => {
   });
   it('the voice ID setting replaces the built-in generic voice, but not a cloned one', () => {
     const dir = tmp();
-    const env = { WALKTHROUGH_VOICE_ID: ' abc123 ' };
+    const env = { HEY_TEAM_VOICE_ID: ' abc123 ' };
     expect(resolveVoice(dir, env, undefined).voiceId).toBe('abc123');
-    expect(resolveVoice(dir, { WALKTHROUGH_VOICE_ID: '  ' }, undefined).voiceId).toBe(GENERIC_VOICE_ID);
+    expect(resolveVoice(dir, { HEY_TEAM_VOICE_ID: '  ' }, undefined).voiceId).toBe(GENERIC_VOICE_ID);
     writeMyVoice(dir, { voiceId: 'v1', name: 'Sam', createdAt: 1 });
     expect(resolveVoice(dir, env, undefined).voiceId).toBe('v1');
     expect(resolveVoice(dir, env, 'generic').voiceId).toBe('abc123');

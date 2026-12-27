@@ -124,7 +124,7 @@ describe('cloneVoice', () => {
     const post = calls[1].init;
     expect(post.headers['xi-api-key']).toBe(KEY);
     expect(post.body).toBeInstanceOf(FormData);
-    expect(post.body.get('name')).toBe('Sam (Walkthrough Videos)');
+    expect(post.body.get('name')).toBe('Sam (Hey Team)');
     expect(post.body.get('description')).toBe('Prototype walkthrough narration, cloned with consent');
     expect(post.body.get('remove_background_noise')).toBe('true');
     expect(post.body.getAll('files')).toHaveLength(1);
