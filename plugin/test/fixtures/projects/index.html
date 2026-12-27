@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tidepool (demo prototype)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: 270px 1fr; font: 18px/1.45 system-ui, "Segoe UI", Helvetica, Arial, sans-serif; color: #17302e; background: #f3f6f4; }
+  aside { background: #123b3a; color: #cfe3de; padding: 34px 26px; }
+  .brand { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 44px; }
+  aside p { margin: 0 0 6px; padding: 11px 14px; border-radius: 8px; }
+  aside p.on { background: #1f5653; color: #fff; }
+  main { padding: 46px 54px; }
+  .top { display: flex; align-items: center; gap: 18px; margin-bottom: 34px; }
+  h1 { font-size: 36px; margin: 0 auto 0 0; }
+  input, textarea, select { font: inherit; color: inherit; background: #fff; border: 1px solid #b9c9c4; border-radius: 8px; padding: 12px 15px; }
+  .top input { width: 340px; }
+  .btn { font: inherit; font-weight: 600; border: 1px solid #b9c9c4; background: #fff; color: inherit; border-radius: 8px; padding: 12px 22px; cursor: pointer; }
+  .btn.primary { background: #d9542b; border-color: #d9542b; color: #fff; }
+  #grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: #fff; border-radius: 12px; border-top: 8px solid var(--c); padding: 24px 26px; min-height: 164px; box-shadow: 0 1px 3px rgba(18, 59, 58, .14); }
+  .card h2 { font-size: 22px; margin: 0 0 8px; }
+  .card p { margin: 0; color: #55706b; }
+  .card.new { animation: pop .4s ease; }
+  @keyframes pop { from { transform: scale(.92); opacity: 0; } }
+  .overlay { position: fixed; inset: 0; background: rgba(10, 32, 31, .5); display: none; place-items: center; }
+  .overlay.open { display: grid; }
+  .modal { background: #fff; width: 620px; border-radius: 14px; padding: 32px 36px; }
+  .modal h2 { margin: 0 0 22px; font-size: 26px; }
+  .modal label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .modal input, .modal textarea, .modal select { width: 100%; margin-bottom: 20px; }
+  .modal textarea { height: 110px; resize: none; }
+  .actions { display: flex; justify-content: flex-end; gap: 12px; }
+  .toast { position: fixed; bottom: 34px; right: 40px; background: #123b3a; color: #fff; padding: 15px 24px; border-radius: 8px; display: none; }
+  .toast.show { display: block; }
+</style>
+</head>
+<body>
+<aside><div class="brand">Tidepool</div><p class="on">Projects</p><p>Calendar</p><p>People</p><p>Reports</p></aside>
+<main>
+  <div class="top">
+    <h1>Projects</h1>
+    <input placeholder="Search projects...">
+    <button class="btn">Archive</button>
+    <button class="btn primary" id="new-project">New Project</button>
+  </div>
+  <div id="grid"></div>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-label="New Project">
+    <h2>New Project</h2>
+    <label for="name">Name</label>
+    <input id="name" placeholder="e.g. Spring launch">
+    <label for="colour">Colour</label>
+    <select id="colour">
+      <option value="#132E61">Navy</option>
+      <option value="#1E7A46">Green</option>
+      <option value="#C98A00">Amber</option>
+    </select>
+    <label for="desc">Description</label>
+    <textarea id="desc"></textarea>
+    <div class="actions"><button class="btn" id="cancel">Cancel</button><button class="btn primary" id="save">Save</button></div>
+  </div>
+</div>
+<div class="toast" id="toast">Project created</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const card = (name, note, colour) => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.style.setProperty('--c', colour);
+    el.append(Object.assign(document.createElement('h2'), { textContent: name }), Object.assign(document.createElement('p'), { textContent: note }));
+    return el;
+  };
+  [['Website refresh', '14 tasks, due in March', '#3b6fb5'], ['Office move', '6 tasks, on hold', '#8a5aa8'], ['Podcast season two', '22 tasks, due in May', '#C98A00'],
+    ['Hiring plan', '9 tasks, due in April', '#1E7A46'], ['Customer interviews', '5 tasks, this week', '#d9542b']].forEach((c) => $('grid').append(card(...c)));
+
+  const close = () => $('overlay').classList.remove('open');
+  $('new-project').onclick = () => { $('name').value = $('desc').value = ''; $('overlay').classList.add('open'); };
+  $('cancel').onclick = close;
+  $('save').onclick = () => {
+    const name = $('name').value.trim();
+    if (!name) return;
+    close();
+    const el = card(name, $('desc').value.trim() || 'No tasks yet', $('colour').value);
+    el.classList.add('new');
+    $('grid').prepend(el);
+    $('toast').classList.add('show');
+    setTimeout(() => $('toast').classList.remove('show'), 2200);
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+name: platforms
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: plugin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npx vitest run
+      - run: npm run test:flow
+        env:
+          WALKTHROUGH_SILENT: '1'
+          FLOW_COPY_TO: flow-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: walkthrough-mp4
+          path: plugin/flow-output/*.mp4
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: plugin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: google-chrome --version
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx vitest run
+      - run: npm run test:flow
+        env:
+          WALKTHROUGH_SILENT: '1'
+          FLOW_COPY_TO: flow-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: walkthrough-mp4-linux
+          path: plugin/flow-output/*.mp4
+          if-no-files-found: error
+
+  # Real WSL 2 (Ubuntu) on a Windows machine. The plugin runs from the Linux home folder, as it does for a
+  # person who installed it from a WSL terminal. Chrome is installed with the commands in Microsoft's
+  # "Run Linux GUI apps on WSL" page, which are the ones the install guide gives.
+  wsl:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put a prototype in the Windows Downloads folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:USERPROFILE\Downloads" | Out-Null
+          Copy-Item plugin\test\fixtures\projects\index.html "$env:USERPROFILE\Downloads\wsl-proof-prototype.html"
+      - uses: Vampire/setup-wsl@v7
+        with:
+          distribution: Ubuntu-24.04
+          additional-packages: curl wget ca-certificates
+      - name: This is WSL
+        shell: wsl-bash {0}
+        run: |
+          uname -r
+          uname -r | grep -qi microsoft
+          ls /mnt/c/Users
+      - name: Node.js and Chrome inside WSL
+        shell: wsl-bash {0}
+        run: |
+          curl -fsSL https://nodejs.org/dist/v22.23.4/node-v22.23.4-linux-x64.tar.gz | tar -xz -C /usr/local --strip-components=1
+          node -v
+          apt-get update -qq
+          cd /tmp
+          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          DEBIAN_FRONTEND=noninteractive apt install -y -f ./google-chrome-stable_current_amd64.deb
+          google-chrome --version
+      - name: Copy the plugin into the Linux home folder and install it
+        shell: wsl-bash {0}
+        run: |
+          rm -rf ~/plugin && mkdir ~/plugin
+          cp -r .claude-plugin plugin ~/plugin/
+          cd ~/plugin/plugin
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Unit tests
+        shell: wsl-bash {0}
+        run: cd ~/plugin/plugin && npx vitest run
+      - name: find_prototypes sees the Windows Downloads folder
+        shell: wsl-bash {0}
+        run: |
+          cd ~/plugin/plugin
+          node --input-type=module -e "
+            import { findPrototypes, searchHomes } from './server/prototype.mjs';
+            const homes = searchHomes(process.env.HOME);
+            console.log(homes);
+            const found = findPrototypes('wsl-proof', homes);
+            console.log(found);
+            if (found.length !== 1 || !found[0].path.startsWith('/mnt/c/Users/')) process.exit(1);
+          "
+      - name: Full flow, filming the prototype from the Windows side
+        shell: wsl-bash {0}
+        run: |
+          out="$(pwd)/wsl-flow-output"
+          proto="$(ls /mnt/c/Users/*/Downloads/wsl-proof-prototype.html)"
+          cd ~/plugin/plugin
+          WALKTHROUGH_SILENT=1 FLOW_COPY_TO="$out" FLOW_PROTOTYPE="$proto" npm run test:flow
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: walkthrough-mp4-wsl
+          path: wsl-flow-output/*.mp4
+          if-no-files-found: error

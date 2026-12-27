@@ -1,0 +1,12 @@
+node_modules
+*.log
+.DS_Store
+.env
+.env.local
+*.mp3
+*.mp4
+*.wav
+.argo
+plugin/project
+flow-output
+wsl-flow-output

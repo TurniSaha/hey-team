@@ -1,0 +1,67 @@
+{
+  "name": "walkthrough-videos",
+  "displayName": "Walkthrough Videos",
+  "version": "0.1.0",
+  "description": "Turn a UI prototype into a narrated walkthrough video in your own voice.",
+  "author": {
+    "name": "Turni Saha",
+    "url": "https://github.com/TurniSaha"
+  },
+  "license": "MIT",
+  "userConfig": {
+    "elevenlabs_api_key": {
+      "type": "string",
+      "title": "ElevenLabs API key",
+      "description": "Your own key, from elevenlabs.io > Developers > API keys. Stored in your system keychain or credentials file.",
+      "sensitive": true,
+      "required": true
+    },
+    "voice_id": {
+      "type": "string",
+      "title": "Voice ID",
+      "description": "Optional. The ElevenLabs voice to use when you have not cloned your own. Leave empty for the built-in choice, which needs a paid ElevenLabs plan.",
+      "required": false
+    },
+    "speed": {
+      "type": "number",
+      "title": "Narration speed",
+      "description": "Playback speed of the narration (1.35 is the default).",
+      "default": 1.35,
+      "min": 0.5,
+      "max": 2
+    },
+    "output_dir": {
+      "type": "directory",
+      "title": "Output folder",
+      "description": "Where finished videos are saved. Leave empty for Documents/Walkthrough Videos.",
+      "required": false
+    }
+  },
+  "mcpServers": {
+    "walkthrough-videos": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/index.mjs"
+      ],
+      "env": {
+        "ELEVENLABS_API_KEY": "${user_config.elevenlabs_api_key}",
+        "WALKTHROUGH_VOICE_ID": "${user_config.voice_id}",
+        "WALKTHROUGH_SPEED": "${user_config.speed}",
+        "WALKTHROUGH_OUTPUT_DIR": "${user_config.output_dir}"
+      }
+    }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Walkthrough Videos plugin: if its tools (check_setup, start_video and the rest) are not available in this session, either Node.js is missing or the ElevenLabs API key is not set. If the person asks for a walkthrough video or to clone their voice, tell them in plain words: install Node 22 (LTS) from nodejs.org, enter the key with /plugin configure walkthrough-videos@walkthrough-videos, then quit and reopen Claude Code.'"
+          }
+        ]
+      }
+    ]
+  },
+  "repository": "https://github.com/TurniSaha/walkthrough-videos"
+}
